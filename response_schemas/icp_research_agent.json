@@ -1,0 +1,73 @@
+{
+  "agent_name": "ICP & Account Research Agent",
+  "agent_id": "6994717d16de943eccf2e408",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "icp_definition": {
+        "type": "object",
+        "properties": {
+          "target_industries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "industry_name": { "type": "string" },
+                "market_size": { "type": "string" },
+                "growth_trend": { "type": "string" }
+              },
+              "required": ["industry_name", "market_size", "growth_trend"],
+              "additionalProperties": false
+            }
+          },
+          "company_size_range": { "type": "string" },
+          "revenue_range": { "type": "string" },
+          "geographic_focus": { "type": "string" },
+          "key_characteristics": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["target_industries", "company_size_range", "revenue_range", "geographic_focus", "key_characteristics"],
+        "additionalProperties": false
+      },
+      "target_accounts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "company_name": { "type": "string" },
+            "industry": { "type": "string" },
+            "company_size": { "type": "string" },
+            "estimated_revenue": { "type": "string" },
+            "fit_score": { "type": "number" },
+            "rationale": { "type": "string" },
+            "key_contacts_titles": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": ["company_name", "industry", "company_size", "estimated_revenue", "fit_score", "rationale", "key_contacts_titles"],
+          "additionalProperties": false
+        }
+      },
+      "market_signals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "signal": { "type": "string" },
+            "relevance": { "type": "string" }
+          },
+          "required": ["signal", "relevance"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["icp_definition", "target_accounts", "market_signals"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699471e96546715d70a20ad1",
+  "description": "Sends approved personalized outreach emails to target contacts via Gmail after user reviews and approves the generated campaign drafts.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "delivery_summary": "string",
+    "emails_sent": [
+      {
+        "recipient_email": "string",
+        "subject": "string",
+        "status": "string",
+        "timestamp": "string"
+      }
+    ],
+    "total_sent": "number",
+    "total_failed": "number",
+    "errors": [
+      {
+        "recipient_email": "string",
+        "error_message": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "delivery_summary": "sample string",
+    "emails_sent": [
+      {
+        "recipient_email": "sample string",
+        "subject": "sample string",
+        "status": "sample string",
+        "timestamp": "sample string"
+      }
+    ],
+    "total_sent": 0,
+    "total_failed": 0,
+    "errors": [
+      {
+        "recipient_email": "sample string",
+        "error_message": "sample string"
+      }
+    ]
+  }
+}

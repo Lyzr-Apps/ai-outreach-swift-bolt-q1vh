@@ -1,0 +1,212 @@
+{
+  "agent_name": "ABM Strategy Orchestrator",
+  "agent_id": "699471a5fc3d2cbd2f7ec389",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "strategy_summary": { "type": "string" },
+      "icp_research": {
+        "type": "object",
+        "properties": {
+          "icp_definition": {
+            "type": "object",
+            "properties": {
+              "target_industries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "industry_name": { "type": "string" },
+                    "market_size": { "type": "string" },
+                    "growth_trend": { "type": "string" }
+                  },
+                  "required": ["industry_name", "market_size", "growth_trend"],
+                  "additionalProperties": false
+                }
+              },
+              "company_size_range": { "type": "string" },
+              "revenue_range": { "type": "string" },
+              "geographic_focus": { "type": "string" },
+              "key_characteristics": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["target_industries", "company_size_range", "revenue_range", "geographic_focus", "key_characteristics"],
+            "additionalProperties": false
+          },
+          "target_accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company_name": { "type": "string" },
+                "industry": { "type": "string" },
+                "company_size": { "type": "string" },
+                "estimated_revenue": { "type": "string" },
+                "fit_score": { "type": "number" },
+                "rationale": { "type": "string" },
+                "key_contacts_titles": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["company_name", "industry", "company_size", "estimated_revenue", "fit_score", "rationale", "key_contacts_titles"],
+              "additionalProperties": false
+            }
+          },
+          "market_signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "signal": { "type": "string" },
+                "relevance": { "type": "string" }
+              },
+              "required": ["signal", "relevance"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["icp_definition", "target_accounts", "market_signals"],
+        "additionalProperties": false
+      },
+      "personas": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "persona_name": { "type": "string" },
+            "job_title": { "type": "string" },
+            "department": { "type": "string" },
+            "seniority_level": { "type": "string" },
+            "pain_points": { "type": "array", "items": { "type": "string" } },
+            "motivations": { "type": "array", "items": { "type": "string" } },
+            "objections": { "type": "array", "items": { "type": "string" } },
+            "preferred_channels": { "type": "array", "items": { "type": "string" } },
+            "decision_criteria": { "type": "array", "items": { "type": "string" } },
+            "value_proposition": { "type": "string" },
+            "messaging_angles": { "type": "array", "items": { "type": "string" } },
+            "recommended_tone": { "type": "string" },
+            "proof_points": { "type": "array", "items": { "type": "string" } },
+            "email_subject_lines": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["persona_name", "job_title", "department", "seniority_level", "pain_points", "motivations", "objections", "preferred_channels", "decision_criteria", "value_proposition", "messaging_angles", "recommended_tone", "proof_points", "email_subject_lines"],
+          "additionalProperties": false
+        }
+      },
+      "messaging_framework": {
+        "type": "object",
+        "properties": {
+          "core_value_proposition": { "type": "string" },
+          "differentiators": { "type": "array", "items": { "type": "string" } },
+          "pain_to_feature_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pain_point": { "type": "string" },
+                "feature": { "type": "string" },
+                "benefit": { "type": "string" }
+              },
+              "required": ["pain_point", "feature", "benefit"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["core_value_proposition", "differentiators", "pain_to_feature_mapping"],
+        "additionalProperties": false
+      },
+      "campaign_plan": {
+        "type": "object",
+        "properties": {
+          "campaign_overview": {
+            "type": "object",
+            "properties": {
+              "campaign_name": { "type": "string" },
+              "duration_days": { "type": "number" },
+              "channels": { "type": "array", "items": { "type": "string" } },
+              "total_touchpoints": { "type": "number" }
+            },
+            "required": ["campaign_name", "duration_days", "channels", "total_touchpoints"],
+            "additionalProperties": false
+          },
+          "daily_cadence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": { "type": "number" },
+                "channel": { "type": "string" },
+                "action_type": { "type": "string" },
+                "description": { "type": "string" },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "subject": { "type": "string" },
+                    "body": { "type": "string" },
+                    "cta": { "type": "string" }
+                  },
+                  "required": ["subject", "body", "cta"],
+                  "additionalProperties": false
+                },
+                "best_time": { "type": "string" },
+                "notes": { "type": "string" }
+              },
+              "required": ["day", "channel", "action_type", "description", "content", "best_time", "notes"],
+              "additionalProperties": false
+            }
+          },
+          "follow_up_rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rule_name": { "type": "string" },
+                "trigger": { "type": "string" },
+                "action": { "type": "string" },
+                "timing": { "type": "string" }
+              },
+              "required": ["rule_name", "trigger", "action", "timing"],
+              "additionalProperties": false
+            }
+          },
+          "kpi_benchmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "channel": { "type": "string" },
+                "metric": { "type": "string" },
+                "benchmark": { "type": "string" }
+              },
+              "required": ["channel", "metric", "benchmark"],
+              "additionalProperties": false
+            }
+          },
+          "ab_testing_recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "element": { "type": "string" },
+                "variant_a": { "type": "string" },
+                "variant_b": { "type": "string" },
+                "hypothesis": { "type": "string" }
+              },
+              "required": ["element", "variant_a", "variant_b", "hypothesis"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["campaign_overview", "daily_cadence", "follow_up_rules", "kpi_benchmarks", "ab_testing_recommendations"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["strategy_summary", "icp_research", "personas", "messaging_framework", "campaign_plan"],
+    "additionalProperties": false
+  }
+}

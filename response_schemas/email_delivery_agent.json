@@ -1,0 +1,43 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699471e96546715d70a20ad1",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "delivery_summary": { "type": "string" },
+      "emails_sent": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "recipient_email": { "type": "string" },
+            "subject": { "type": "string" },
+            "status": { "type": "string" },
+            "timestamp": { "type": "string" }
+          },
+          "required": ["recipient_email", "subject", "status", "timestamp"],
+          "additionalProperties": false
+        }
+      },
+      "total_sent": { "type": "number" },
+      "total_failed": { "type": "number" },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "recipient_email": { "type": "string" },
+            "error_message": { "type": "string" }
+          },
+          "required": ["recipient_email", "error_message"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["delivery_summary", "emails_sent", "total_sent", "total_failed", "errors"],
+    "additionalProperties": false
+  }
+}

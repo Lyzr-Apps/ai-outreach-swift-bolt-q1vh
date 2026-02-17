@@ -1,0 +1,284 @@
+{
+  "agent_name": "ABM Strategy Orchestrator",
+  "agent_id": "699471a5fc3d2cbd2f7ec389",
+  "description": "Coordinates the three sub-agents to produce a unified ABM strategy. Routes product context to research agent, passes research findings to persona agent, and feeds all data to campaign agent. Aggregates final strategy output.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "strategy_summary": "string",
+    "icp_research": {
+      "icp_definition": {
+        "target_industries": [
+          {
+            "industry_name": "string",
+            "market_size": "string",
+            "growth_trend": "string"
+          }
+        ],
+        "company_size_range": "string",
+        "revenue_range": "string",
+        "geographic_focus": "string",
+        "key_characteristics": [
+          "string"
+        ]
+      },
+      "target_accounts": [
+        {
+          "company_name": "string",
+          "industry": "string",
+          "company_size": "string",
+          "estimated_revenue": "string",
+          "fit_score": "number",
+          "rationale": "string",
+          "key_contacts_titles": [
+            "string"
+          ]
+        }
+      ],
+      "market_signals": [
+        {
+          "signal": "string",
+          "relevance": "string"
+        }
+      ]
+    },
+    "personas": [
+      {
+        "persona_name": "string",
+        "job_title": "string",
+        "department": "string",
+        "seniority_level": "string",
+        "pain_points": [
+          "string"
+        ],
+        "motivations": [
+          "string"
+        ],
+        "objections": [
+          "string"
+        ],
+        "preferred_channels": [
+          "string"
+        ],
+        "decision_criteria": [
+          "string"
+        ],
+        "value_proposition": "string",
+        "messaging_angles": [
+          "string"
+        ],
+        "recommended_tone": "string",
+        "proof_points": [
+          "string"
+        ],
+        "email_subject_lines": [
+          "string"
+        ]
+      }
+    ],
+    "messaging_framework": {
+      "core_value_proposition": "string",
+      "differentiators": [
+        "string"
+      ],
+      "pain_to_feature_mapping": [
+        {
+          "pain_point": "string",
+          "feature": "string",
+          "benefit": "string"
+        }
+      ]
+    },
+    "campaign_plan": {
+      "campaign_overview": {
+        "campaign_name": "string",
+        "duration_days": "number",
+        "channels": [
+          "string"
+        ],
+        "total_touchpoints": "number"
+      },
+      "daily_cadence": [
+        {
+          "day": "number",
+          "channel": "string",
+          "action_type": "string",
+          "description": "string",
+          "content": {
+            "subject": "string",
+            "body": "string",
+            "cta": "string"
+          },
+          "best_time": "string",
+          "notes": "string"
+        }
+      ],
+      "follow_up_rules": [
+        {
+          "rule_name": "string",
+          "trigger": "string",
+          "action": "string",
+          "timing": "string"
+        }
+      ],
+      "kpi_benchmarks": [
+        {
+          "channel": "string",
+          "metric": "string",
+          "benchmark": "string"
+        }
+      ],
+      "ab_testing_recommendations": [
+        {
+          "element": "string",
+          "variant_a": "string",
+          "variant_b": "string",
+          "hypothesis": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "strategy_summary": "sample string",
+    "icp_research": {
+      "icp_definition": {
+        "target_industries": [
+          {
+            "industry_name": "sample string",
+            "market_size": "sample string",
+            "growth_trend": "sample string"
+          }
+        ],
+        "company_size_range": "sample string",
+        "revenue_range": "sample string",
+        "geographic_focus": "sample string",
+        "key_characteristics": [
+          "sample string"
+        ]
+      },
+      "target_accounts": [
+        {
+          "company_name": "sample string",
+          "industry": "sample string",
+          "company_size": "sample string",
+          "estimated_revenue": "sample string",
+          "fit_score": 0,
+          "rationale": "sample string",
+          "key_contacts_titles": [
+            "sample string"
+          ]
+        }
+      ],
+      "market_signals": [
+        {
+          "signal": "sample string",
+          "relevance": "sample string"
+        }
+      ]
+    },
+    "personas": [
+      {
+        "persona_name": "sample string",
+        "job_title": "sample string",
+        "department": "sample string",
+        "seniority_level": "sample string",
+        "pain_points": [
+          "sample string"
+        ],
+        "motivations": [
+          "sample string"
+        ],
+        "objections": [
+          "sample string"
+        ],
+        "preferred_channels": [
+          "sample string"
+        ],
+        "decision_criteria": [
+          "sample string"
+        ],
+        "value_proposition": "sample string",
+        "messaging_angles": [
+          "sample string"
+        ],
+        "recommended_tone": "sample string",
+        "proof_points": [
+          "sample string"
+        ],
+        "email_subject_lines": [
+          "sample string"
+        ]
+      }
+    ],
+    "messaging_framework": {
+      "core_value_proposition": "sample string",
+      "differentiators": [
+        "sample string"
+      ],
+      "pain_to_feature_mapping": [
+        {
+          "pain_point": "sample string",
+          "feature": "sample string",
+          "benefit": "sample string"
+        }
+      ]
+    },
+    "campaign_plan": {
+      "campaign_overview": {
+        "campaign_name": "sample string",
+        "duration_days": 0,
+        "channels": [
+          "sample string"
+        ],
+        "total_touchpoints": 0
+      },
+      "daily_cadence": [
+        {
+          "day": 0,
+          "channel": "sample string",
+          "action_type": "sample string",
+          "description": "sample string",
+          "content": {
+            "subject": "sample string",
+            "body": "sample string",
+            "cta": "sample string"
+          },
+          "best_time": "sample string",
+          "notes": "sample string"
+        }
+      ],
+      "follow_up_rules": [
+        {
+          "rule_name": "sample string",
+          "trigger": "sample string",
+          "action": "sample string",
+          "timing": "sample string"
+        }
+      ],
+      "kpi_benchmarks": [
+        {
+          "channel": "sample string",
+          "metric": "sample string",
+          "benchmark": "sample string"
+        }
+      ],
+      "ab_testing_recommendations": [
+        {
+          "element": "sample string",
+          "variant_a": "sample string",
+          "variant_b": "sample string",
+          "hypothesis": "sample string"
+        }
+      ]
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "agent_name": "Persona & Messaging Agent",
+  "agent_id": "6994717d810b1bfafcb685dc",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "personas": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "persona_name": { "type": "string" },
+            "job_title": { "type": "string" },
+            "department": { "type": "string" },
+            "seniority_level": { "type": "string" },
+            "pain_points": { "type": "array", "items": { "type": "string" } },
+            "motivations": { "type": "array", "items": { "type": "string" } },
+            "objections": { "type": "array", "items": { "type": "string" } },
+            "preferred_channels": { "type": "array", "items": { "type": "string" } },
+            "decision_criteria": { "type": "array", "items": { "type": "string" } },
+            "value_proposition": { "type": "string" },
+            "messaging_angles": { "type": "array", "items": { "type": "string" } },
+            "recommended_tone": { "type": "string" },
+            "proof_points": { "type": "array", "items": { "type": "string" } },
+            "email_subject_lines": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["persona_name", "job_title", "department", "seniority_level", "pain_points", "motivations", "objections", "preferred_channels", "decision_criteria", "value_proposition", "messaging_angles", "recommended_tone", "proof_points", "email_subject_lines"],
+          "additionalProperties": false
+        }
+      },
+      "messaging_framework": {
+        "type": "object",
+        "properties": {
+          "core_value_proposition": { "type": "string" },
+          "differentiators": { "type": "array", "items": { "type": "string" } },
+          "pain_to_feature_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pain_point": { "type": "string" },
+                "feature": { "type": "string" },
+                "benefit": { "type": "string" }
+              },
+              "required": ["pain_point", "feature", "benefit"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["core_value_proposition", "differentiators", "pain_to_feature_mapping"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["personas", "messaging_framework"],
+    "additionalProperties": false
+  }
+}

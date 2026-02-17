@@ -1,0 +1,40 @@
+{
+  "agents": {
+    "abm_strategy_orchestrator": {
+      "agent_id": "699471a5fc3d2cbd2f7ec389",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "6994717d16de943eccf2e408",
+        "6994717d810b1bfafcb685dc",
+        "6994717e01e9fafc89b1211e"
+      ]
+    },
+    "icp_research_agent": {
+      "agent_id": "6994717d16de943eccf2e408",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "persona_messaging_agent": {
+      "agent_id": "6994717d810b1bfafcb685dc",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "campaign_architect_agent": {
+      "agent_id": "6994717e01e9fafc89b1211e",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "email_delivery_agent": {
+      "agent_id": "699471e96546715d70a20ad1",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  }
+}

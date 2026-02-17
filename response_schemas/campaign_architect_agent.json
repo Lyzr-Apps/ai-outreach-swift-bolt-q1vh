@@ -1,0 +1,92 @@
+{
+  "agent_name": "Campaign Architect Agent",
+  "agent_id": "6994717e01e9fafc89b1211e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "campaign_overview": {
+        "type": "object",
+        "properties": {
+          "campaign_name": { "type": "string" },
+          "duration_days": { "type": "number" },
+          "channels": { "type": "array", "items": { "type": "string" } },
+          "total_touchpoints": { "type": "number" }
+        },
+        "required": ["campaign_name", "duration_days", "channels", "total_touchpoints"],
+        "additionalProperties": false
+      },
+      "daily_cadence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "day": { "type": "number" },
+            "channel": { "type": "string" },
+            "action_type": { "type": "string" },
+            "description": { "type": "string" },
+            "content": {
+              "type": "object",
+              "properties": {
+                "subject": { "type": "string" },
+                "body": { "type": "string" },
+                "cta": { "type": "string" }
+              },
+              "required": ["subject", "body", "cta"],
+              "additionalProperties": false
+            },
+            "best_time": { "type": "string" },
+            "notes": { "type": "string" }
+          },
+          "required": ["day", "channel", "action_type", "description", "content", "best_time", "notes"],
+          "additionalProperties": false
+        }
+      },
+      "follow_up_rules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rule_name": { "type": "string" },
+            "trigger": { "type": "string" },
+            "action": { "type": "string" },
+            "timing": { "type": "string" }
+          },
+          "required": ["rule_name", "trigger", "action", "timing"],
+          "additionalProperties": false
+        }
+      },
+      "kpi_benchmarks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "channel": { "type": "string" },
+            "metric": { "type": "string" },
+            "benchmark": { "type": "string" }
+          },
+          "required": ["channel", "metric", "benchmark"],
+          "additionalProperties": false
+        }
+      },
+      "ab_testing_recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "element": { "type": "string" },
+            "variant_a": { "type": "string" },
+            "variant_b": { "type": "string" },
+            "hypothesis": { "type": "string" }
+          },
+          "required": ["element", "variant_a", "variant_b", "hypothesis"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["campaign_overview", "daily_cadence", "follow_up_rules", "kpi_benchmarks", "ab_testing_recommendations"],
+    "additionalProperties": false
+  }
+}
